@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro AC Care - GoHighLevel</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: "#ffffff",
+            foreground: "#0f172a",
+            primary: "#2563eb",
+            "primary-foreground": "#ffffff",
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Shuffle Grid Transitions */
+    .shuffle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+    .shuffle-item {
+      width: 100%;
+      height: 100%;
+      border-radius: 0.75rem;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-slate-800 selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav aria-label="Main Navigation" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-3">
+          <img src="https://img.icons8.com/color/96/air-conditioner.png" alt="Pro AC Care Logo" class="w-10 h-10 object-contain" />
+          <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">Pro AC Care</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+          <a href="#services" class="hover:text-blue-600 transition-colors">Services</a>
+          <a href="#why-us" class="hover:text-blue-600 transition-colors">Why Us</a>
+          <a href="#testimonials" class="hover:text-blue-600 transition-colors">Reviews</a>
+          <a href="#book" class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all shadow-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Glowy Waves Hero -->
+  <section class="relative isolate flex min-h-screen w-full items-center justify-center overflow-hidden bg-white mt-16" role="region">
+    <canvas id="glowy-waves-canvas" class="absolute inset-0 h-[110%] w-[110%] -left-[5%] -top-[5%]" aria-hidden="true"></canvas>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-24 text-center md:px-8 lg:px-12">
+      <div class="w-full transition-all duration-1000 translate-y-0 opacity-100">
+        <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-200/40 bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-blue-900 shadow-sm">
+          <svg class="h-4 w-4 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          Mumbai's Leading Experts
+        </div>
+
+        <h1 class="mb-6 text-5xl font-extrabold tracking-tight text-gray-900 md:text-6xl lg:text-7xl leading-tight">
+          Beat the Mumbai Heat with <span class="bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent">Pro AC Care.</span>
+        </h1>
+
+        <p class="mx-auto mb-10 max-w-2xl text-lg text-gray-600 md:text-xl leading-relaxed">
+          Expert AC service, repair, and installation at your doorstep in Mumbai. 
+          Same-day service, transparent pricing, and 30-day warranty.
+        </p>
+
+        <div class="mb-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#book">
+            <button class="inline-flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 h-11 px-8 text-base font-bold shadow-lg shadow-blue-200 group gap-2 transition-colors">
+              Book Appointment
+              <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </a>
+          <a href="#services">
+            <button class="inline-flex items-center justify-center rounded-full border border-gray-200 bg-transparent hover:bg-gray-100 h-11 px-8 text-base font-bold text-gray-700 bg-white/80 backdrop-blur transition-colors">
+              View Services
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Our Specialized Services</h2>
+        <p class="mt-4 text-xl text-gray-600">Professional AC solutions tailored for Mumbai's climate.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Service 1 -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 border border-gray-100 flex flex-col">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Split AC Service</h3>
+          <p class="text-gray-600 flex-grow mb-6 leading-relaxed">Deep cleaning of filters, coils, cooling fins, and drain tray. Includes gas level check for optimal cooling and energy efficiency.</p>
+          <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-2xl font-black text-blue-600">₹1499</span>
+            <a href="#book"><button class="text-blue-600 font-semibold hover:text-blue-800">Book</button></a>
+          </div>
+        </div>
+        <!-- Service 2 -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 border border-gray-100 flex flex-col">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Window AC Service</h3>
+          <p class="text-gray-600 flex-grow mb-6 leading-relaxed">Complete high-pressure jet wash, chemical coil cleaning, and comprehensive electrical check-up for your window unit.</p>
+          <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-2xl font-black text-blue-600">₹1399</span>
+            <a href="#book"><button class="text-blue-600 font-semibold hover:text-blue-800">Book</button></a>
+          </div>
+        </div>
+        <!-- Service 3 -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 border border-gray-100 flex flex-col">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">AC Repair</h3>
+          <p class="text-gray-600 flex-grow mb-6 leading-relaxed">Expert diagnosis and fixing of cooling issues, compressor faults, weird noises, or water leakage. Quick turnaround.</p>
+          <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-2xl font-black text-blue-600">₹999</span>
+            <a href="#book"><button class="text-blue-600 font-semibold hover:text-blue-800">Book</button></a>
+          </div>
+        </div>
+        <!-- Service 4 -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 border border-gray-100 flex flex-col">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Installation</h3>
+          <p class="text-gray-600 flex-grow mb-6 leading-relaxed">Professional installation or uninstallation of AC units.</p>
+          <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-2xl font-black text-blue-600">₹1499</span>
+            <a href="#book"><button class="text-blue-600 font-semibold hover:text-blue-800">Book</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shuffle Grid Gallery -->
+  <section class="w-full px-8 py-24 grid grid-cols-1 lg:grid-cols-2 items-center gap-12 max-w-7xl mx-auto bg-white">
+    <div>
+      <span class="block mb-4 text-xs md:text-sm text-blue-600 font-bold uppercase tracking-[0.2em]">
+        Expertise in Action
+      </span>
+      <h3 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+        See Our Latest Work
+      </h3>
+      <p class="text-base md:text-lg text-gray-600 my-4 md:my-6 leading-relaxed">
+        From residential split AC installations to complex commercial repairs. 
+        Swipe through to view the top-notch quality and care we deliver to every home in Mumbai.
+      </p>
+      <a href="#book">
+        <button class="bg-blue-600 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-blue-200 transition-all hover:bg-blue-700 active:scale-95 flex items-center gap-2">
+          Book Your Service
+        </button>
+      </a>
+    </div>
+    <div id="shuffle-container" class="shuffle-grid h-[450px] lg:h-[600px] mb-8 lg:mb-0">
+      <!-- Generated via JS -->
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why-us" class="py-24 bg-blue-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Why Choose Us?</h2>
+        <p class="mt-4 text-xl text-blue-100">Mumbai's most trusted AC service professionals.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-blue-700/50 rounded-2xl p-8 backdrop-blur-sm border border-blue-500/30">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Certified Technicians</h3>
+          <p class="text-blue-100 leading-relaxed">Our team consists of background-verified, highly trained professionals with years of experience.</p>
+        </div>
+        <div class="bg-blue-700/50 rounded-2xl p-8 backdrop-blur-sm border border-blue-500/30">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">24/7 Availability</h3>
+          <p class="text-blue-100 leading-relaxed">AC breakdown in the middle of the night? We've got you covered with our 24/7 emergency repair services.</p>
+        </div>
+        <div class="bg-blue-700/50 rounded-2xl p-8 backdrop-blur-sm border border-blue-500/30">
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Transparent Pricing</h3>
+          <p class="text-blue-100 leading-relaxed">No hidden charges. We provide upfront pricing before starting any work on your AC unit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">What Our Customers Say</h2>
+        <p class="mt-4 text-xl text-gray-600">Don't just take our word for it.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 relative overflow-hidden">
+          <svg class="absolute top-4 right-4 w-16 h-16 text-blue-100 rotate-180" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-2 mb-6 text-yellow-400">
+            &#9733;&#9733;&#9733;&#9733;&#9733;
+          </div>
+          <p class="text-gray-700 mb-6 relative z-10 italic">"Excellent service! The technician arrived on time and fixed my AC within an hour. Highly recommended!"</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user1/100/100" alt="Customer review profile" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+            <div><h4 class="font-bold text-gray-900">Rahul Sharma</h4><span class="text-sm text-gray-500">Andheri West</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 relative overflow-hidden">
+           <svg class="absolute top-4 right-4 w-16 h-16 text-blue-100 rotate-180" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-2 mb-6 text-yellow-400">
+            &#9733;&#9733;&#9733;&#9733;&#9733;
+          </div>
+          <p class="text-gray-700 mb-6 relative z-10 italic">"Very professional and transparent pricing. They explained exactly what was wrong before fixing it."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user2/100/100" alt="Customer review profile" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+            <div><h4 class="font-bold text-gray-900">Priya Patel</h4><span class="text-sm text-gray-500">Bandra</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 relative overflow-hidden">
+           <svg class="absolute top-4 right-4 w-16 h-16 text-blue-100 rotate-180" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-2 mb-6 text-yellow-400">
+            &#9733;&#9733;&#9733;&#9733;&#9734;
+          </div>
+          <p class="text-gray-700 mb-6 relative z-10 italic">"Quick response and great service. The jet wash cleaning made my old window AC work like new!"</p>
+          <div class="flex items-center gap-4">
+            <img src="https://picsum.photos/seed/user3/100/100" alt="Customer review profile" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+            <div><h4 class="font-bold text-gray-900">Amit Kumar</h4><span class="text-sm text-gray-500">Powai</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+             <svg class="w-8 h-8 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Pro AC Care</span>
+          </div>
+          <p class="text-gray-400 max-w-sm">Expert AC service, repair, and installation across Mumbai. Your comfort is our priority.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#services" class="hover:text-blue-400">Services</a></li>
+            <li><a href="#why-us" class="hover:text-blue-400">Why Us</a></li>
+            <li><a href="#book" class="hover:text-blue-400">Book Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Contact</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li>Mumbai, Maharashtra</li>
+            <li>support@proaccare.in</li>
+            <li>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 Pro AC Care. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // --- Glowy Waves Vanilla JS Integration ---
+    (function initGlowyWaves() {
+      const canvas = document.getElementById("glowy-waves-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let animationId, time = 0;
+      const mouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+      const targetMouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+
+      const waves = [
+        { offset: 0, amplitude: 70, frequency: 0.003, color: "rgba(37, 99, 235, 0.8)", opacity: 0.45 },
+        { offset: Math.PI / 2, amplitude: 90, frequency: 0.0026, color: "rgba(59, 130, 246, 0.7)", opacity: 0.35 },
+        { offset: Math.PI, amplitude: 60, frequency: 0.0034, color: "rgba(15, 23, 42, 0.65)", opacity: 0.3 },
+        { offset: Math.PI * 1.5, amplitude: 80, frequency: 0.0022, color: "rgba(255, 255, 255, 0.25)", opacity: 0.25 },
+        { offset: Math.PI * 2, amplitude: 55, frequency: 0.004, color: "rgba(15, 23, 42, 0.2)", opacity: 0.2 }
+      ];
+
+      const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", e => { targetMouse.x = e.clientX; targetMouse.y = e.clientY; });
+      resize();
+
+      const drawWave = (wave) => {
+        ctx.save(); ctx.beginPath();
+        for (let x = 0; x <= canvas.width; x += 24) {
+          const dx = x - mouse.x, dy = canvas.height / 2 - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const influence = Math.max(0, 1 - dist / 320);
+          const mouseEffect = influence * 70 * Math.sin(time * 0.001 + x * 0.01 + wave.offset);
+          const y = canvas.height / 2 + Math.sin(x * wave.frequency + time * 0.002 + wave.offset) * wave.amplitude + Math.sin(x * wave.frequency * 0.4 + time * 0.003) * (wave.amplitude * 0.45) + mouseEffect;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.lineWidth = 2.5; ctx.strokeStyle = wave.color; ctx.globalAlpha = wave.opacity; ctx.stroke();
+        ctx.restore();
+      };
+
+      const animate = () => {
+        time += 1;
+        mouse.x += (targetMouse.x - mouse.x) * 0.1;
+        mouse.y += (targetMouse.y - mouse.y) * 0.1;
+
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(1, "#f8fafc");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        waves.forEach(drawWave);
+        animationId = requestAnimationFrame(animate);
+      };
+      animate();
+    })();
+
+    // --- Shuffle Grid Vanilla JS Integration ---
+    (function initShuffleGrid() {
+      const container = document.getElementById("shuffle-container");
+      if (!container) return;
+
+      let squareData = [
+        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=400&q=60",
+        "https://plus.unsplash.com/premium_photo-1663040327318-ab934c95bd58?auto=format&fit=crop&w=400&q=60",
+        "https://plus.unsplash.com/premium_photo-1661882062758-a53d100d11cc?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=400&q=60",
+        "https://plus.unsplash.com/premium_photo-1663040327318-ab934c95bd58?auto=format&fit=crop&w=400&q=60",
+        "https://plus.unsplash.com/premium_photo-1661882062758-a53d100d11cc?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1601628828688-632f38a5a7d0?auto=format&fit=crop&w=400&q=60",
+        "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=60"
+      ];
+
+      // Insert generic items with background images initially
+      squareData.forEach(url => {
+        let div = document.createElement("div");
+        div.className = "shuffle-item bg-gray-100";
+        div.style.backgroundImage = `url(${url})`;
+        container.appendChild(div);
+      });
+
+      function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+          randomIndex = Math.floor(Math.random() * currentIndex);
+          currentIndex--;
+          [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+      }
+
+      function updateGrid() {
+        const nodes = Array.from(container.children);
+        // Map original positions
+        const first = nodes.map(node => node.getBoundingClientRect());
+        
+        // Shuffle the nodes in DOM
+        shuffle(nodes).forEach(node => container.appendChild(node));
+        
+        // Map new positions
+        const last = nodes.map(node => node.getBoundingClientRect());
+        
+        // Native GPU-accelerated FLIP animation
+        nodes.forEach((node, i) => {
+          const dx = first[i].left - last[i].left;
+          const dy = first[i].top - last[i].top;
+          
+          node.animate([
+            { transform: `translate(${dx}px, ${dy}px)` },
+            { transform: `translate(0, 0)` }
+          ], {
+            duration: 800,
+            easing: "ease-in-out"
+          });
+        });
+      }
+
+      updateGrid();
+      setInterval(updateGrid, 6000);
+    })();
+  </script>
+</body>
+</html>
